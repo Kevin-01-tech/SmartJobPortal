@@ -1,5 +1,7 @@
 # Smart Job Portal
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Smart%20Job%20Portal-2ea44f?style=for-the-badge&logo=render)](https://smartjobportal-0v2m.onrender.com)
+
 An AI-powered full-stack job board and Applicant Tracking System (ATS) built with the MERN stack and Google Gemini. **Smart Job Portal** eliminates the traditional hiring "black hole" by evaluating PDF resumes against job descriptions in real time—giving job seekers instant compatibility feedback and automatically ranking candidates for recruiters.
 
 ---
