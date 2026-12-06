@@ -11,6 +11,11 @@ const jobSchema = new mongoose.Schema({
     required: [true, 'Company name is required'],
     trim: true
   },
+  aboutCompany: {
+    type: String,
+    default: '',
+    trim: true
+  },
   location: {
     type: String,
     required: [true, 'Location is required']

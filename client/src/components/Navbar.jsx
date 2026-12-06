@@ -17,7 +17,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 text-xl font-bold text-indigo-400">
           <Briefcase className="w-6 h-6 text-indigo-500" />
-          SmartJobAI
+          Smart Job Portal
         </Link>
 
         <div className="flex items-center gap-4">

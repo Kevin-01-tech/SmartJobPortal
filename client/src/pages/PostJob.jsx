@@ -7,6 +7,7 @@ const PostJob = () => {
   const [formData, setFormData] = useState({
     title: '',
     company: '',
+    aboutCompany: '',
     location: '',
     salary: '',
     description: '',
@@ -90,6 +91,20 @@ const PostJob = () => {
                 className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition"
               />
             </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              About the Company
+            </label>
+            <textarea
+              name="aboutCompany"
+              rows={2}
+              value={formData.aboutCompany}
+              onChange={handleChange}
+              placeholder="Brief overview of company mission, team culture, and domain..."
+              className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition"
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

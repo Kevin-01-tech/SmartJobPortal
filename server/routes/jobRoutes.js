@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const Job = require('../models/job'); // Match the casing of Job.js
+const Job = require('../models/job'); // Match the casing of job.js
 const { protect, authorize } = require('../middleware/authMiddleware');
 
 // GET all jobs
@@ -13,10 +13,23 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET a single job by ID
+router.get('/:id', async (req, res) => {
+  try {
+    const job = await Job.findById(req.params.id).populate('postedBy', 'name email');
+    if (!job) {
+      return res.status(404).json({ message: 'Job not found' });
+    }
+    res.status(200).json(job);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+});
+
 // POST a new job (Recruiters only)
 router.post('/', protect, authorize('recruiter'), async (req, res) => {
   try {
-    const { title, company, location, salary, description, skillsRequired } = req.body;
+    const { title, company, aboutCompany, location, salary, description, skillsRequired } = req.body;
 
     if (!title || !company || !description || !skillsRequired) {
       return res.status(400).json({ message: 'Please provide all required fields' });
@@ -25,6 +38,7 @@ router.post('/', protect, authorize('recruiter'), async (req, res) => {
     const job = await Job.create({
       title,
       company,
+      aboutCompany,
       location,
       salary,
       description,

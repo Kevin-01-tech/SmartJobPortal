@@ -54,12 +54,15 @@ const Home = () => {
           {jobs.map((job) => (
             <div
               key={job._id}
-              className="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl p-5 flex flex-col justify-between transition shadow-sm"
+              onClick={() => navigate(`/jobs/${job._id}`)}
+              className="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-xl p-5 flex flex-col justify-between transition shadow-sm cursor-pointer group"
             >
               <div className="space-y-3">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h2 className="text-lg font-bold text-white leading-snug">{job.title}</h2>
+                    <h2 className="text-lg font-bold text-white group-hover:text-indigo-400 leading-snug transition">
+                      {job.title}
+                    </h2>
                     <p className="text-sm text-indigo-400 font-medium">{job.company}</p>
                   </div>
                 </div>
@@ -91,7 +94,10 @@ const Home = () => {
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between"
+              >
                 <span className="text-[11px] text-slate-500 flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
                   {new Date(job.createdAt).toLocaleDateString()}
@@ -107,13 +113,13 @@ const Home = () => {
                   </button>
                 )}
                 {user?.role === 'recruiter' && (
-  <button
-    onClick={() => navigate(`/job-applicants/${job._id}`)}
-    className="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-medium px-4 py-2 rounded-lg transition"
-  >
-    View Applicants
-  </button>
-)}
+                  <button
+                    onClick={() => navigate(`/job-applicants/${job._id}`)}
+                    className="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-medium px-4 py-2 rounded-lg transition"
+                  >
+                    View Applicants
+                  </button>
+                )}
               </div>
             </div>
           ))}
